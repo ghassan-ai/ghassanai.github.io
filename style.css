@@ -188,9 +188,7 @@ body::before {
 .theme-toggle:hover,
 .nav-cta:hover,
 .scroll-cta:hover,
-.suggestion-btn:hover,
-.contact-card:hover,
-.roadmap-node:hover {
+.contact-card:hover {
   transform: translateY(-2px);
 }
 
@@ -251,222 +249,13 @@ h2 {
   font-weight: 700;
 }
 
-.roadmap {
-  display: grid;
-  gap: 14px;
-  margin-top: 22px;
-}
-
-.roadmap-node {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--text);
-  text-align: left;
-  padding: 14px;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 12px;
-  align-items: center;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.node-indicator {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.node-text {
-  font-weight: 600;
-}
-
-.node-status {
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.roadmap-node.completed {
-  border-color: rgba(29, 231, 200, 0.35);
-}
-
-.roadmap-node.in-progress {
-  border-color: rgba(94, 104, 255, 0.38);
-}
-
-.roadmap-node.upcoming {
-  opacity: 0.92;
-}
-
-.pulse .node-indicator {
-  animation: pulseGlow 2.4s infinite;
-}
-
-.chat-shell {
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px;
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.chat-messages {
-  min-height: 190px;
-  max-height: 420px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-right: 4px;
-}
-
-.message {
-  max-width: min(85%, 720px);
-  border-radius: 14px;
-  padding: 10px 12px;
-  white-space: pre-wrap;
-}
-
-.message.user {
-  align-self: flex-end;
-  background: linear-gradient(135deg, var(--accent), var(--secondary));
-  color: #fff;
-}
-
-.message.bot {
-  align-self: flex-start;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.typing-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.typing-indicator span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--muted);
-  animation: blink 1.2s infinite ease-in-out;
-}
-
-.typing-indicator span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.typing-indicator span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-.suggestions {
-  margin-top: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.suggestion-btn {
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-  border-radius: 999px;
-  padding: 8px 12px;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.suggestion-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.chat-input-wrap {
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-}
-
-.chat-input {
-  width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text);
-  padding: 11px 14px;
-  font-family: inherit;
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.chat-input::placeholder {
-  color: var(--muted);
-}
-
-.chat-input:focus {
-  border-color: rgba(0, 229, 196, 0.65);
-  box-shadow: 0 0 0 2px rgba(0, 229, 196, 0.22), 0 0 20px rgba(124, 58, 237, 0.18);
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.chat-send {
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--accent), var(--secondary));
-  color: #fff;
-  font-family: inherit;
-  font-weight: 700;
-  padding: 0 16px;
-  min-height: 42px;
-  cursor: pointer;
-}
-
-.chat-send:disabled,
-.chat-input:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.cta-card {
-  margin-top: 16px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.cta-card h3 {
-  margin: 0 0 10px;
-}
-
-.cta-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.cta-links a {
-  text-decoration: none;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--secondary));
-  border-radius: 999px;
-  padding: 8px 12px;
-}
-
 .contact-grid {
   margin-top: 16px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
@@ -495,42 +284,6 @@ h2 {
   word-break: break-word;
 }
 
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: rgba(0, 0, 0, 0.5);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-
-.modal-panel {
-  width: min(520px, 100%);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--bg-soft);
-  box-shadow: var(--shadow);
-  padding: 18px;
-  position: relative;
-}
-
-.modal-close {
-  position: absolute;
-  right: 12px;
-  top: 8px;
-  border: 0;
-  font-size: 1.4rem;
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-}
-
-.modal-status {
-  color: var(--accent);
-  font-weight: 600;
-}
-
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
@@ -555,26 +308,6 @@ h2 {
   }
 }
 
-@keyframes pulseGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(29, 231, 200, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(29, 231, 200, 0);
-  }
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 @media (max-width: 980px) {
   .site-header {
     grid-template-columns: 1fr;
@@ -592,12 +325,9 @@ h2 {
     justify-self: center;
   }
 
-  .contact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
-/* Premium visual redesign overrides (CSS only, no markup/script changes) */
+/* Premium visual redesign overrides */
 :root {
   --bg: #0a0a0f;
   --accent: #00e5c4;
@@ -699,11 +429,7 @@ h2 {
   padding-right: clamp(20px, 4vw, 36px);
 }
 
-.chat-shell,
-.contact-card,
-.cta-card,
-.roadmap-node,
-.modal-panel {
+.contact-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(15px) saturate(155%);
@@ -711,38 +437,9 @@ h2 {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
 }
 
-.roadmap-node {
-  position: relative;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(132deg, rgba(20, 25, 42, 0.82), rgba(17, 20, 35, 0.72)) padding-box,
-    linear-gradient(125deg, rgba(0, 229, 196, 0.72), rgba(124, 58, 237, 0.72)) border-box;
-}
-
-.roadmap-node::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(125deg, rgba(0, 229, 196, 0.9), rgba(124, 58, 237, 0.9));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.45;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.roadmap-node:hover::before {
-  opacity: 0.9;
-}
-
 .theme-toggle,
 .nav-cta,
 .scroll-cta,
-.suggestion-btn,
-.cta-links a,
 .contact-card,
 button {
   transition: transform 0.24s ease, box-shadow 0.26s ease, filter 0.26s ease, border-color 0.26s ease;
@@ -751,41 +448,10 @@ button {
 .theme-toggle:hover,
 .nav-cta:hover,
 .scroll-cta:hover,
-.suggestion-btn:hover,
-.cta-links a:hover,
 .contact-card:hover,
 button:hover {
   box-shadow: 0 0 0 1px rgba(0, 229, 196, 0.32), 0 0 22px rgba(0, 229, 196, 0.22), 0 0 36px rgba(124, 58, 237, 0.2);
   filter: brightness(1.06);
-}
-
-.chat-shell {
-  padding: clamp(18px, 3vw, 28px);
-  border-radius: 24px;
-}
-
-.chat-messages {
-  padding: 14px;
-  gap: 12px;
-}
-
-.message {
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-  padding: 12px 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.message.user {
-  background: linear-gradient(135deg, rgba(0, 229, 196, 0.18), rgba(0, 229, 196, 0.08));
-  border-color: rgba(0, 229, 196, 0.4);
-}
-
-.message.bot {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(124, 58, 237, 0.07));
-  border-color: rgba(124, 58, 237, 0.35);
 }
 
 @media (max-width: 768px) {
@@ -813,14 +479,6 @@ button:hover {
     min-height: 32px;
     font-size: 0.74rem;
   }
-
-  .chat-input-wrap {
-    grid-template-columns: 1fr;
-  }
-
-  .chat-send {
-    min-height: 38px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -837,7 +495,217 @@ button:hover {
     min-width: 92px;
   }
 
-  .contact-grid {
+}
+
+/* Product Showcase */
+.product-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--card);
+  backdrop-filter: blur(15px) saturate(155%);
+  -webkit-backdrop-filter: blur(15px) saturate(155%);
+  box-shadow: var(--shadow);
+  margin-top: 22px;
+}
+
+.product-card.featured {
+  border-color: rgba(0, 229, 196, 0.35);
+}
+
+.product-card.upcoming-product {
+  opacity: 0.7;
+  border-style: dashed;
+}
+
+.product-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.upcoming-badge {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+}
+
+.product-desc {
+  color: var(--muted);
+  margin: 10px 0;
+  max-width: 680px;
+}
+
+.product-features {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.product-features li {
+  padding-left: 24px;
+  position: relative;
+  color: var(--muted);
+}
+
+.product-features li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.product-actions .scroll-cta {
+  margin-top: 0;
+}
+
+.secondary-cta {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.secondary-cta:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* How It Works */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.step-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--card);
+  backdrop-filter: blur(15px) saturate(155%);
+  -webkit-backdrop-filter: blur(15px) saturate(155%);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  margin: 8px 0;
+}
+
+.step-card p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Pricing */
+.pricing-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--card);
+  backdrop-filter: blur(15px) saturate(155%);
+  -webkit-backdrop-filter: blur(15px) saturate(155%);
+  box-shadow: var(--shadow);
+  margin-top: 22px;
+  text-align: center;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pricing-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pricing-amount {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--accent);
+  margin: 12px 0;
+}
+
+.pricing-desc {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+/* Testimonials (hidden until real feedback) */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.testimonial-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.testimonial-quote {
+  color: var(--text);
+  font-style: italic;
+  margin: 0 0 12px;
+}
+
+.testimonial-author {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Responsive additions */
+@media (max-width: 980px) {
+  .steps-grid,
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .steps-grid,
+  .testimonials-grid {
     grid-template-columns: 1fr;
   }
 }
